@@ -1,0 +1,52 @@
+package com.example.hamkor.controller;
+import com.example.hamkor.dto.CartDto;
+import com.example.hamkor.model.Cart;
+import com.example.hamkor.model.ApiResponse;
+import com.example.hamkor.service.CartService;
+import org.springframework.web.bind.annotation.DeleteMapping;
+import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PathVariable;
+import org.springframework.web.bind.annotation.PostMapping;
+import org.springframework.web.bind.annotation.PutMapping;
+import org.springframework.web.bind.annotation.RequestBody;
+import org.springframework.web.bind.annotation.RequestMapping;
+import org.springframework.web.bind.annotation.RestController;
+
+import java.util.List;
+
+@RestController
+@RequestMapping("/api/carts")
+public class CartController {
+
+    private final CartService service;
+
+    public CartController(CartService service) {
+        this.service = service;
+    }
+
+    @GetMapping
+    public ApiResponse<List<Cart>> getAll() {
+        return new ApiResponse<>(true, "Cart list", service.getAll());
+    }
+
+    @GetMapping("/{id}")
+    public ApiResponse<Cart> getById(@PathVariable Long id) {
+        return new ApiResponse<>(true, "Cart found", service.getById(id));
+    }
+    
+
+    @PostMapping
+    public ApiResponse<String> create(@RequestBody CartDto dto) {
+        return new ApiResponse<>(true, service.create(dto), null);
+    }
+
+    @PutMapping("/{id}")
+    public ApiResponse<String> update(@PathVariable Long id, @RequestBody CartDto dto) {
+        return new ApiResponse<>(true, service.update(id, dto), null);
+    }
+
+    @DeleteMapping("/{id}")
+    public ApiResponse<String> delete(@PathVariable Long id) {
+        return new ApiResponse<>(true, service.delete(id), null);
+    }
+}
